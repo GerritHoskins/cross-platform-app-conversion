@@ -16,7 +16,7 @@ The migration runs as small, reviewed work packages. An AI executor implements e
 | `migration/plans/` | Migration strategy, work-package plan, Android acceptance checklist |
 | `migration/work-packages/` | One specification per package (RN01–RN07, then NS01+) |
 | `migration/submissions/`, `migration/reviews/` | Hashed manifests per revision and the reviewer verdicts |
-| `migration/evidence/`, `migration/handoffs/` | Test, build and device evidence, and per-package handoffs |
+| `migration/evidence/`, `migration/handoffs/` | Test, build and device evidence (archived at tag `evidence-archive-2026-12`, see [its README](migration/evidence/README.md)), and per-package handoffs |
 | `migration/instructions/` | Executor and reviewer prompts |
 | `migration/tools/manifest-hashes.mjs` | Writes and checks SHA-256 manifests for submissions |
 
@@ -88,7 +88,7 @@ node migration/tools/manifest-hashes.mjs migration/submissions/NS01-r1.json
 ## Workflow
 
 1. A work package in `migration/work-packages/` defines scope, allowed files, checks and acceptance criteria.
-2. The executor implements it in phases and records evidence under `migration/evidence/<package>/`.
+2. The executor implements it in phases and records evidence under `migration/evidence/<package>/`. Evidence of accepted packages is later pruned from the tree into an archive tag.
 3. The executor freezes a revision manifest (`migration/submissions/<package>-r<n>.json`) with SHA-256 hashes of every file.
 4. The reviewer checks the frozen revision and records a verdict in `migration/reviews/`.
 5. A human accepts and commits exactly the manifest's files.
